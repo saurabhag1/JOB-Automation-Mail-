@@ -52,7 +52,10 @@ for index, row in df.iterrows():
 
         msg["From"] = EMAIL_ADDRESS
         msg["To"] = receiver_email
-        msg["Subject"] = f"Application for DevOps/Cloud Engineer Role"
+        msg["Subject"] = (
+            "DevOps & Cloud Engineer | 3.2+ Yrs | AWS Certified | "
+            "Immediate Joiner - Saurabh Agrawal"
+        )
 
         # Personalize HTML
         personalized_html = html_template.replace(
