@@ -7,6 +7,14 @@ on:
     - cron: "53 3 * * 1-5"
   workflow_dispatch:
 
+# Two runs at once could both mail the same person before either saves it.
+concurrency:
+  group: bulk-mail-ledger
+  cancel-in-progress: false
+
+permissions:
+  contents: write          # commits sent_ledger.json - who was mailed, so nobody is mailed twice
+
 jobs:
   send-mails:
     name: Generate email list and send mails
@@ -48,3 +56,28 @@ jobs:
           EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
         run: python send_mail.py
+
+      # always(): a run that died half-way still has to remember who it mailed.
+      # Addresses are stored as SHA-256 hashes only (public repo).
+      - name: Persist the contact ledger (who was already mailed)
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add bulk_mail_sender/sent_ledger.json
+          if git diff --cached --quiet; then
+            echo "Ledger unchanged - nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore: update mail contact ledger [skip ci]"
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash && git push; then
+              echo "Ledger pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push attempt $attempt failed; retrying in 5s..."
+            sleep 5
+          done
+          echo "Could not push the contact ledger." >&2
+          exit 1

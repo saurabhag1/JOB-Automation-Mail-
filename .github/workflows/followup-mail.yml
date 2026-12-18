@@ -6,8 +6,9 @@ name: 7-Day Follow-Up Mail
 #   1. today's original job file (Pasted text(1).txt) is copied into
 #      bulk_mail_sender/mail_archive_7days/jobs_<date>.json
 #   2. the OLDEST archived file that is at least 7 DAYS old is followed up:
-#      everyone who replied, bounced or was mailed again today is dropped, the
-#      rest get followup_template.html + the resume. That file is then deleted,
+#      only people whose original went out with THAT list and who have not had
+#      a follow-up yet (sent_ledger.json), minus anyone who replied or bounced,
+#      get followup_template.html + the resume. That file is then deleted,
 #      so the next-oldest cohort takes its turn on the next run.
 #
 # The wait is counted in days, not in how many files the folder holds. This
@@ -60,6 +61,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # The branch tip, so the contact ledger the send run just pushed is here.
+          ref: ${{ github.event.repository.default_branch }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -107,7 +111,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A bulk_mail_sender/mail_archive_7days
+          git add -A bulk_mail_sender/mail_archive_7days bulk_mail_sender/sent_ledger.json
           if git diff --cached --quiet; then
             echo "Folder unchanged - nothing to commit."
             exit 0

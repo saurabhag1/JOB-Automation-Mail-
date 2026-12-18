@@ -8,8 +8,10 @@ Every run does two things:
    ``mail_archive_7days/jobs_<YYYY-MM-DD>.json``.
 
 2. **Follow up** - the *oldest* archived file that is at least 7 **days** old
-   is opened, its HR addresses are re-derived, everyone who replied or whose
-   mail bounced is dropped, and whoever is left gets
+   is opened, its HR addresses are re-derived, and only those whose original
+   really went out with that list and who have had no follow-up yet are kept
+   (``sent_ledger.json``, see ``contact_ledger.py``). Everyone who replied or
+   whose mail bounced is dropped, and whoever is left gets
    ``followup_template.html`` + the resume. That file is then deleted, so the
    next-oldest cohort takes its turn tomorrow.
 
@@ -52,6 +54,8 @@ from email.utils import parseaddr
 
 from dotenv import load_dotenv
 
+from contact_ledger import Ledger
+
 load_dotenv()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -85,9 +89,6 @@ def parse_args(argv=None):
     p.add_argument("--delay", type=float, default=5.0, help="Seconds between sends.")
     p.add_argument("--opens-file", default=os.getenv("TRACKING_OPENS_URL", ""),
                    help="JSON file/URL listing addresses (or pixel tokens) that were opened.")
-    p.add_argument("--keep-current", action="store_true",
-                   help="Also follow up addresses that are in today's file (default: skip them, "
-                        "they were just mailed).")
     p.add_argument("--no-imap", action="store_true", help="Skip the reply/bounce scan.")
     p.add_argument("--archive-only", action="store_true", help="Archive today's file and stop.")
     p.add_argument("--send-only", action="store_true", help="Skip archiving, just follow up.")
@@ -288,7 +289,7 @@ def build_message(sender, rec, subject, html, resume, sent_on, days):
 
 
 def send_cohort(args, stamp, path, age, user, password,
-                mailed_today, opened, replied, bounced, budget):
+                ledger, opened, replied, bounced, budget):
     """Follow up one archived day, then retire its file. ``(rc, sent)``."""
     sent_on = datetime.strptime(stamp, "%Y-%m-%d").date()
     print(f"\nDue cohort: {os.path.basename(path)} (mailed {stamp}, {age} day(s) ago)")
@@ -305,8 +306,10 @@ def send_cohort(args, stamp, path, age, user, password,
             skipped.append((rec["email"], "bounced - never delivered"))
         elif addr in replied:
             skipped.append((rec["email"], "already replied"))
-        elif addr in mailed_today:
-            skipped.append((rec["email"], "mailed again today"))
+        elif (why := ledger.followup_block(addr, stamp)):
+            # Only the people whose original went out with THIS list get its
+            # follow-up, and only once - see contact_ledger.py.
+            skipped.append((rec["email"], why))
         else:
             targets.append(rec)
 
@@ -346,6 +349,8 @@ def send_cohort(args, stamp, path, age, user, password,
             try:
                 msg = build_message(user, rec, args.subject, html, args.resume, sent_on, age)
                 server.sendmail(user, rec["email"], msg.as_string())
+                ledger.record_followup(rec["email"])
+                ledger.save()
                 sent += 1
                 print(f"  {i:>2}. sent -> {rec['email']}")
             except Exception as exc:  # noqa: BLE001 - keep going past single failures
@@ -386,10 +391,8 @@ def follow_up(args, pending=()):
               f"(--max-files); the rest go out on the following runs.")
         ready = ready[: args.max_files]
 
-    # Skip anyone who is in today's original mail - they just heard from you.
-    mailed_today = set()
-    if not args.keep_current and os.path.exists(args.source):
-        mailed_today = {r["email"].lower() for r in recipients_from(args.source)}
+    # Who got which original, and who has already had a follow-up.
+    ledger = Ledger()
 
     opened = opened_set(args.opens_file)
     if opened:
@@ -423,7 +426,7 @@ def follow_up(args, pending=()):
             print(f"\n--max-send budget spent - {os.path.basename(path)} waits for the next run.")
             break
         rc, sent = send_cohort(args, stamp, path, age, user, password,
-                               mailed_today, opened, replied, bounced, budget)
+                               ledger, opened, replied, bounced, budget)
         if rc != 0:
             return rc
         if budget is not None:

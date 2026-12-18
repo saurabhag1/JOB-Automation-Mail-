@@ -1,3 +1,4 @@
+import argparse
 import pandas as pd
 import smtplib
 import hashlib
@@ -11,8 +12,15 @@ from email import encoders
 
 from dotenv import load_dotenv
 
+from contact_ledger import COOLDOWN_DAYS, Ledger, source_date
+
 # Load .env
 load_dotenv()
+
+parser = argparse.ArgumentParser(description="Send the original application mail.")
+parser.add_argument("--dry-run", action="store_true",
+                    help="Show who would be mailed and who is skipped; send nothing.")
+args = parser.parse_args()
 
 EMAIL_ADDRESS = os.getenv("EMAIL_ADDRESS")
 EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
@@ -24,6 +32,38 @@ TRACKING_BASE_URL = os.getenv("TRACKING_BASE_URL", "")
 
 # Read Excel File
 df = pd.read_excel("all_emails_locations.xlsx")
+
+# The day this job list is for - followup.py archives it under the same date,
+# so the ledger can tell which follow-up belongs to which original.
+cohort = source_date("Pasted text(1).txt").isoformat()
+
+# Nobody gets a second original while they are inside their cycle:
+# original -> follow-up 7 days later -> COOLDOWN_DAYS of silence.
+ledger = Ledger()
+targets, seen = [], set()
+for _, row in df.iterrows():
+    receiver_email = str(row["Email"]).strip()
+    if not receiver_email or receiver_email.lower() == "nan" or receiver_email.lower() in seen:
+        continue
+    seen.add(receiver_email.lower())
+    why = ledger.original_block(receiver_email)
+    if why:
+        print(f"skip {receiver_email:<40} ({why})")
+    else:
+        targets.append((receiver_email, row["Location"]))
+
+print(f"\nList {cohort}: {len(seen)} address(es), {len(seen) - len(targets)} skipped "
+      f"(already mailed, {COOLDOWN_DAYS}-day cooldown), {len(targets)} to send"
+      f"{' [DRY RUN]' if args.dry_run else ''}")
+
+if args.dry_run:
+    for receiver_email, location in targets:
+        print(f"WOULD send -> {receiver_email} ({location})")
+    raise SystemExit(0)
+
+if not targets:
+    print("Nobody new to mail today.")
+    raise SystemExit(0)
 
 # Read HTML Template
 with open("template.html", "r", encoding="utf-8") as file:
@@ -41,10 +81,7 @@ server.login(EMAIL_ADDRESS, EMAIL_PASSWORD)
 print("Logged into Gmail successfully")
 
 # Loop Through Emails
-for index, row in df.iterrows():
-
-    receiver_email = row["Email"]
-    location = row["Location"]
+for receiver_email, location in targets:
 
     try:
 
@@ -97,6 +134,10 @@ for index, row in df.iterrows():
         )
 
         print(f"Sent to: {receiver_email}")
+
+        # Record at once, so a crash half-way still remembers who was mailed.
+        ledger.record_original(receiver_email, cohort)
+        ledger.save()
 
         # Delay
         time.sleep(5)
