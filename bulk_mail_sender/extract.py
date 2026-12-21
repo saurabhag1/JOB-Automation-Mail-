@@ -3,7 +3,9 @@ import json
 
 # Read text file
 with open("Pasted text(1).txt", "r", encoding="utf-8") as file:
-    data = json.load(file)
+    # strict=False: job descriptions pasted from job sites can carry raw line
+    # breaks inside a string, which strict JSON rejects ("Invalid control character").
+    data = json.load(file, strict=False)
 
 jobs = data["jobs"]
 

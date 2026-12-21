@@ -105,7 +105,7 @@ def source_date(path):
     """The date the original file is for - its own ``date`` field, else today."""
     try:
         with open(path, "r", encoding="utf-8") as fh:
-            stamp = json.load(fh).get("date", "")
+            stamp = json.load(fh, strict=False).get("date", "")
         return datetime.strptime(stamp, "%Y-%m-%d").date()
     except (OSError, TypeError, ValueError, json.JSONDecodeError):
         return date.today()
@@ -176,7 +176,7 @@ def prune(archive_dir, window, dry_run=False):
 def recipients_from(path):
     """HR addresses + locations out of a job file - same rule as ``extract.py``."""
     with open(path, "r", encoding="utf-8") as fh:
-        data = json.load(fh)
+        data = json.load(fh, strict=False)     # pasted JDs may hold raw line breaks
     out, seen = [], set()
     for job in data.get("jobs", []):
         location = job.get("locations", "") or job.get("location", "")

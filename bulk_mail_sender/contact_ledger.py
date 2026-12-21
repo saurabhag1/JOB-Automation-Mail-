@@ -51,7 +51,7 @@ def source_date(path):
     """The cohort date of a job file - its own ``date`` field, else today."""
     try:
         with open(path, "r", encoding="utf-8") as fh:
-            return _d(json.load(fh).get("date", "")) or date.today()
+            return _d(json.load(fh, strict=False).get("date", "")) or date.today()
     except (OSError, TypeError, ValueError, json.JSONDecodeError):
         return date.today()
 
@@ -133,7 +133,7 @@ def _git(*args):
 
 def _addresses(raw):
     out = set()
-    for job in json.loads(raw).get("jobs", []):
+    for job in json.loads(raw, strict=False).get("jobs", []):
         for email in str(job.get("emails", "")).split(";"):
             if email.strip():
                 out.add(email.strip().lower())
