@@ -5,7 +5,7 @@
 # Paths are relative to this folder.
 
 resume:
-  pdf: ../bulk_mail_sender/Saurabh_Agrawal_2026.pdf   # the master resume
+  pdf: ../bulk_mail_sender/Saurabh_Agrawal_DevOps_AI.pdf   # the master resume
   master_json: data/master_resume.json                # parsed copy - review/edit it once
   attachment_name: "{first}_{last}_Resume.pdf"         # file name recruiters see
 

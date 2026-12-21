@@ -11,7 +11,7 @@ from autopilot.config import Profile, load_settings  # noqa: E402
 from autopilot.db import Database  # noqa: E402
 from autopilot.models import Job  # noqa: E402
 
-RESUME_PDF = ROOT.parent / "bulk_mail_sender" / "Saurabh_Agrawal_2026.pdf"
+RESUME_PDF = ROOT.parent / "bulk_mail_sender" / "Saurabh_Agrawal_DevOps_AI.pdf"
 FIXTURES = ROOT / "tests" / "fixtures"
 
 

@@ -56,7 +56,7 @@ email:
   pause_seconds: [8, 20]
   recontact_after_days: 60
   subject: "{contract} {title} | {name} | {years}+ yrs DevOps & Cloud | Remote, part-time"
-  resume: ../bulk_mail_sender/Saurabh_Agrawal_2026.pdf
+  resume: ../bulk_mail_sender/Saurabh_Agrawal_DevOps_AI.pdf
   attachment_name: Saurabh_Agrawal_Resume.pdf
 
 report_email: true        # email the Excel + summary to you after every run

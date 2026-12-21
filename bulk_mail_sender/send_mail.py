@@ -69,7 +69,7 @@ if not targets:
 with open("template.html", "r", encoding="utf-8") as file:
     html_template = file.read()
 
-resume_path = "Saurabh_Agrawal_2026.pdf"
+resume_path = "Saurabh_Agrawal_DevOps_AI.pdf"
 
 # SMTP Setup
 server = smtplib.SMTP("smtp.gmail.com", 587)
@@ -90,7 +90,7 @@ for receiver_email, location in targets:
         msg["From"] = EMAIL_ADDRESS
         msg["To"] = receiver_email
         msg["Subject"] = (
-            "DevOps & Cloud Engineer | 3.2+ Yrs | AWS Certified | "
+            "DevOps & Cloud Engineer | 3.2+ Yrs | 2x AWS Certified | "
             "Immediate Joiner - Saurabh Agrawal"
         )
 

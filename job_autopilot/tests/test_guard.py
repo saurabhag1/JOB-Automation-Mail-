@@ -21,15 +21,15 @@ def _final(master, rewrites):
 
 
 def test_faithful_rewrite_is_kept(master):
-    text = ("Strengthened Jenkins and Docker CI/CD pipelines, enabling 40% faster deployments "
+    text = ("Upgraded Jenkins and Docker CI/CD pipelines, enabling 40% faster software delivery "
             "with zero critical incidents.")
-    by_id, notes = _final(master, {"e2.b3": text})
-    assert by_id["e2.b3"]["text"] == text and not notes
+    by_id, notes = _final(master, {"e2.b2": text})
+    assert by_id["e2.b2"]["text"] == text and not notes
 
 
 def test_new_number_is_reverted(master):
-    by_id, notes = _final(master, {"e2.b3": "Strengthened Jenkins pipelines for 60% faster deployments."})
-    assert "40%" in by_id["e2.b3"]["text"]
+    by_id, notes = _final(master, {"e2.b2": "Upgraded Jenkins pipelines for 60% faster software delivery."})
+    assert "40%" in by_id["e2.b2"]["text"]
     assert any("new numbers 60%" in n for n in notes)
 
 
@@ -54,9 +54,9 @@ def test_implied_parent_is_allowed(master):
 
 
 def test_unknown_acronym_is_reverted(master):
-    by_id, notes = _final(master, {"e2.b5": "Defined SLOs and centralized Prometheus & Grafana monitoring, "
-                                            "mitigating MTTR by 35%."})
-    assert "SLO" not in by_id["e2.b5"]["text"]
+    by_id, notes = _final(master, {"e2.b4": "Defined SLOs and centralized Prometheus & Grafana monitoring, "
+                                            "cutting MTTR by 35%."})
+    assert "SLO" not in by_id["e2.b4"]["text"]
 
 
 def test_dropped_and_duplicate_bullets(master):
@@ -76,8 +76,9 @@ def test_years_and_placeholders():
 
 def test_metrics_must_come_from_one_achievement(master):
     units = guard.resume_units(master)
-    welded = "I built pipelines with GitHub Actions and Jenkins, reducing deployment cycles by 50% while sustaining 99.9% uptime."
-    assert guard.misattributed(welded, units, 3) == ["metrics 50%, 99.9% not from one achievement"]
+    # 50% (deploy time, current role) and 15% (cloud cost, Immersive) never appear in one achievement.
+    welded = "I built pipelines with GitHub Actions and Jenkins, reducing deployment time by 50% while cutting cloud costs by 15%."
+    assert guard.misattributed(welded, units, 3) == ["metrics 15%, 50% not from one achievement"]
     honest = "I built pipelines with GitHub Actions and Jenkins, reducing deployment cycles by 50%."
     assert guard.misattributed(honest, units, 3) == []
     assert guard.misattributed("I cut cloud costs by 40% with Karpenter.", units, 3) != []

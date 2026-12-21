@@ -27,8 +27,9 @@ def test_profile_and_rule_answers(db, profile, master):
     assert ask("First Name*") == "Saurabh"
     assert ask("Phone ✱") == "+91 7030126522"
     assert ask("How many years of work experience do you have with Kubernetes?", "number") == "3"
-    assert ask("How many years of work experience do you have with Terraform?", "number") == "3"
-    assert ask("How many years of experience do you have with Pulumi?", "number") == "3"
+    # Evidence-based: Terraform is only in the current role's bullets (Dec 2025 - now).
+    assert ask("How many years of work experience do you have with Terraform?", "number") == "1"
+    assert ask("How many years of experience do you have with Pulumi?", "number") == "0"   # not on the resume
     assert ask("Do you have experience with Snowflake?", "radio", ["Yes", "No"]) == "No"
     assert ask("Are you legally authorized to work in this country?", job=india) == "Yes"
     assert ask("Will you now or in the future require visa sponsorship?", job=india) == "No"

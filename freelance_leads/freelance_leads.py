@@ -24,7 +24,7 @@ from clients anywhere - US, UK, Europe, Australia, India, ...:
 Keys come only from variables that already exist: EMAIL_ADDRESS, EMAIL_PASSWORD (SMTP_HOST/
 SMTP_PORT optional), SERPER_KEY / SERPAPI_KEY / SCRAPERAPI_KEY / SCRAPINGDOG_KEY / SEARCHAPI_KEY,
 GEMINI_API_KEY / GROQ_API_KEY / OPENROUTER_API_KEY, REPORT_EMAIL (optional). Your details and
-resume come from job_autopilot/profile.yaml and bulk_mail_sender/Saurabh_Agrawal_2026.pdf.
+resume come from job_autopilot/profile.yaml and bulk_mail_sender/Saurabh_Agrawal_DevOps_AI.pdf.
 """
 
 from __future__ import annotations

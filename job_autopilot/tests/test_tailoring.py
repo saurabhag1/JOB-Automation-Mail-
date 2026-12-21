@@ -12,8 +12,8 @@ def test_rules_put_relevant_bullets_first(master):
                    description="Own Prometheus, Grafana, Loki and Tempo observability. Reduce MTTR. SRE practices.")
     weights = rules.jd_weights(job)
     tailored = rules.tailor_resume(master, job, weights, max_projects=4)
-    assert tailored["experience"][0]["bullets"][0]["label"] == "Intelligent Observability (SRE)"
-    assert len(tailored["projects"]) == 4
+    assert tailored["experience"][0]["bullets"][0]["text"].startswith("Implemented observability with Prometheus")
+    assert len(tailored["projects"]) == 2            # the resume has two projects
     # reordering only: the same bullets are all still there
     assert sorted(b["id"] for b in tailored["experience"][0]["bullets"]) == \
         sorted(b["id"] for b in master["experience"][0]["bullets"])

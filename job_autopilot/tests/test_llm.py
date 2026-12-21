@@ -33,9 +33,9 @@ def _payload(master):
                    for b in role["bullets"]]
         roles.append({"role_id": role["id"], "bullets": bullets})
     # one honest rewrite, one that invents a metric
-    roles[1]["bullets"][2]["text"] = ("Strengthened Jenkins and Docker CI/CD pipelines, enabling 40% faster "
-                                      "deployments with zero critical incidents.")
-    roles[1]["bullets"][3]["text"] = "Standardized Kubernetes deployments using Helm, cutting toil by 70%."
+    roles[1]["bullets"][1]["text"] = ("Upgraded Jenkins and Docker CI/CD pipelines, enabling 40% faster "
+                                      "software delivery with zero critical incidents.")
+    roles[1]["bullets"][2]["text"] = "Standardized Kubernetes deployments using Helm charts, cutting toil by 70%."
     return {
         "summary": ("DevOps & Cloud/SRE Engineer with 3+ years of experience running AWS EKS, Terraform and "
                     "GitHub Actions/Jenkins CI/CD, with Prometheus and Grafana observability."),
@@ -69,15 +69,15 @@ def test_request_shape_and_guarded_merge(master, profile, settings, tmp_path, mo
     assert call["output_config"]["effort"] == "medium"
     assert call["output_config"]["format"]["type"] == "json_schema"
     assert call["system"][0]["cache_control"] == {"type": "ephemeral"}
-    assert "Ienegizer IT Service Pvt Ltd" in call["system"][0]["text"]      # the master resume is the context
+    assert "iEnergizer IT Services Pvt Ltd" in call["system"][0]["text"]      # the master resume is the context
 
     assert pkg.method == "claude"
     assert pkg.cover_note.endswith("would welcome a conversation.")         # sign-off stripped (added by us)
     assert pkg.subject.startswith("Application for DevOps Engineer | ")   # fixed, readable subject format
-    assert any("kept original e2.b4" in n and "70%" in n for n in pkg.notes)  # invented metric reverted
+    assert any("kept original e2.b3" in n and "70%" in n for n in pkg.notes)  # invented metric reverted
     html = re.sub(r"<[^>]+>", "", (pkg.folder / "Saurabh_Agrawal_Resume.html").read_text())   # drop highlight tags
-    assert "Strengthened Jenkins and Docker CI/CD pipelines" in html
-    assert "70%" not in html and "minimizing manual intervention by 50%" in html
+    assert "Upgraded Jenkins and Docker CI/CD pipelines" in html
+    assert "70%" not in html and "50% less manual work" in html
     assert tailor.llm.usage["cache_read"] == 4000
 
 

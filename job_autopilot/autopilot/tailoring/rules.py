@@ -158,7 +158,10 @@ def template_paragraphs(html_text: str) -> list[str]:
     from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(html_text or "", "html.parser")
-    paras = [re.sub(r"\s+", " ", p.get_text(" ")).strip() for p in soup.find_all("p")] or \
+    # A designed email marks its letter paragraphs <p class="letter">; the rest is
+    # header, stat boxes and skill chips that do not belong in a cover note.
+    tags = soup.find_all("p", class_="letter") or soup.find_all("p")
+    paras = [re.sub(r"\s+", " ", p.get_text(" ")).strip() for p in tags] or \
         [re.sub(r"\s+", " ", soup.get_text(" ")).strip()]
     paras = [re.sub(r"\s+([.,])", r"\1", p) for p in paras if p]
     out = []

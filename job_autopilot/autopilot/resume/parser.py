@@ -97,10 +97,14 @@ def _heading_of(line: str) -> str | None:
 
 
 def _split_dates(line: str) -> tuple[str, str]:
-    """'Company, City        Dec 2025 - Present' -> ('Company, City', 'Dec 2025 - Present')."""
-    parts = re.split(r"\s{3,}", line.strip())
-    if len(parts) >= 2 and _DATE_RANGE.search(parts[-1]):
-        return tidy(" ".join(parts[:-1])), tidy(parts[-1])
+    """'Company, City        Dec 2025 - Present' -> ('Company, City', 'Dec 2025 - Present').
+
+    Also the one-line layout 'Company | City | Dec 2025 - Present'.
+    """
+    for sep in (r"\s{3,}", r"\s+\|\s+"):
+        parts = re.split(sep, line.strip())
+        if len(parts) >= 2 and _DATE_RANGE.search(parts[-1]):
+            return tidy(" | ".join(parts[:-1]) if "|" in sep else " ".join(parts[:-1])), tidy(parts[-1])
     return tidy(line), ""
 
 
@@ -183,7 +187,11 @@ def parse_pdf(pdf: Path) -> dict:
 
 def _parse_header(lines: list[str], links: list[str]) -> dict:
     name = tidy(lines[0]) if lines else ""
+    if name.isupper():
+        name = name.title()                       # 'SAURABH AGRAWAL' -> 'Saurabh Agrawal'
     joined = " ".join(lines[1:])
+    # Unlabelled layout: 'Pune, India | +91 70301 26522 | me@mail.com' - pipe-separated pieces.
+    pieces = [tidy(part) for line in lines[1:] for part in line.split("|") if part.strip()]
     contact = {"email": "", "phone": "", "location": "", "linkedin": "", "github": "", "portfolio": ""}
     if m := EMAIL_RE.search(joined):
         contact["email"] = m.group(0)
@@ -191,8 +199,17 @@ def _parse_header(lines: list[str], links: list[str]) -> dict:
     phone_zone = re.search(r"(?i)(contact|phone|mobile|tel)\s*:?\s*(.{0,40})", joined)
     if phone_zone and (m := _PHONE.search(phone_zone.group(2))):
         contact["phone"] = tidy(m.group(1))
+    if not contact["phone"]:
+        phone = next((p for p in pieces if re.fullmatch(r"\+?\d[\d\s\-]{8,}\d", p)), "")
+        contact["phone"] = phone
     if m := re.search(r"(?i)(?:address|location)\s*:\s*([^|]+)", joined):
         contact["location"] = tidy(m.group(1))
+    elif contact["email"]:
+        # The place is the comma-separated piece on the same line as the email.
+        line = next((ln for ln in lines[1:] if contact["email"] in ln), "")
+        place = [tidy(p) for p in line.split("|")
+                 if "," in p and not re.search(r"[\d@/]|\.\w{2,}\b", p)]
+        contact["location"] = place[0] if place else ""
     urls = _URL.findall(joined) + links
     for url in urls:
         url = url.rstrip("/.") + ("/" if url.endswith("/") else "")
@@ -203,11 +220,21 @@ def _parse_header(lines: list[str], links: list[str]) -> dict:
             contact["github"] = url
     if m := re.search(r"(?i)portfolio\s*:\s*(https?://\S+)", joined):
         contact["portfolio"] = m.group(1).rstrip("|")
+    else:
+        # A header link that is neither LinkedIn nor GitHub, written as 'my-site.vercel.app'.
+        for url in links:
+            bare = re.sub(r"(?i)^https?://(www\.)?", "", url).rstrip("/")
+            low = bare.lower()
+            if bare and bare in joined and not any(x in low for x in ("linkedin.com", "github.com", "@")):
+                contact["portfolio"] = url
+                break
 
     headline, tagline = "", []
     for line in lines[1:]:
         if re.search(r"(?i)(address|email|contact|phone|linkedin|github|portfolio)\s*:", line):
             continue
+        if (contact["email"] and contact["email"] in line) or re.search(r"(?i)linkedin\.com/|github\.com/", line):
+            continue                              # unlabelled contact lines are not the tagline
         text = tidy(line)
         if "|" in text and not headline:
             headline = " | ".join(p.strip() for p in text.split("|") if p.strip())
@@ -244,15 +271,23 @@ def _parse_skills(lines: list[str]) -> list[dict]:
 
 def _parse_experience(lines: list[str]) -> list[dict]:
     roles: list[dict] = []
+    pending_title = ""          # 'Title' on the line above 'Company | City | Dates'
     for kind, text, raw in _collect_bullets(lines):
         if kind == "header":
             left, dates = _split_dates(raw)
             if dates:
-                company, _, location = left.partition(",")
+                sep = " | " if " | " in left else ","
+                company, _, location = left.partition(sep)
                 roles.append({"id": f"e{len(roles) + 1}", "org_line": left, "company": company.strip(),
-                              "location": location.strip(), "title": "", "dates": dates, "bullets": []})
-            elif roles and not roles[-1]["title"] and not re.match(r"(?i)roles?\s*&", text):
-                roles[-1]["title"] = tidy(text)
+                              "location": location.strip(), "title": pending_title, "dates": dates,
+                              "bullets": []})
+                pending_title = ""
+            elif re.match(r"(?i)roles?\s*&", text):
+                continue
+            elif roles and not roles[-1]["title"]:
+                roles[-1]["title"] = tidy(text)          # title under the company line
+            else:
+                pending_title = tidy(text)               # title above the next company line
             continue
         if roles:
             role = roles[-1]
@@ -273,10 +308,17 @@ def _parse_projects(lines: list[str]) -> list[dict]:
     return projects
 
 
+_LINK_LABEL = re.compile(r"\s*\|?\s*(verify credential|view certificate|view credential|credential)\s*$", re.I)
+_PAREN_DATES = re.compile(r"\s*\(([^()]*\d{4}[^()]*)\)\s*$")
+
+
 def _parse_dated_lines(lines: list[str]) -> list[dict]:
     out = []
     for _, text, raw in _collect_bullets(lines):
-        left, dates = _split_dates(_BULLET.sub("", raw))
+        left, dates = _split_dates(_LINK_LABEL.sub("", _BULLET.sub("", raw)))
+        left = _LINK_LABEL.sub("", left).rstrip(" |")
+        if not dates and (m := _PAREN_DATES.search(left)) and _DATE_RANGE.search(m.group(1)):
+            left, dates = left[: m.start()].rstrip(" |"), tidy(m.group(1))   # 'Cert (Mar 2026 - Mar 2029)'
         out.append({"text": left, "dates": dates})
     return out
 

@@ -34,7 +34,7 @@ load_dotenv()
 # Default to the assets already in the repo's bulk_mail_sender folder.
 _HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_TEMPLATE = os.path.join(_HERE, "..", "bulk_mail_sender", "template.html")
-DEFAULT_RESUME = os.path.join(_HERE, "..", "bulk_mail_sender", "Saurabh_Agrawal_2026.pdf")
+DEFAULT_RESUME = os.path.join(_HERE, "..", "bulk_mail_sender", "Saurabh_Agrawal_DevOps_AI.pdf")
 
 
 def parse_args(argv=None):

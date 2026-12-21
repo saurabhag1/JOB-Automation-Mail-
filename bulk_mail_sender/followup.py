@@ -62,7 +62,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_ARCHIVE = os.path.join(HERE, "mail_archive_7days")
 DEFAULT_SOURCE = os.path.join(HERE, "Pasted text(1).txt")
 DEFAULT_TEMPLATE = os.path.join(HERE, "followup_template.html")
-DEFAULT_RESUME = os.path.join(HERE, "Saurabh_Agrawal_2026.pdf")
+DEFAULT_RESUME = os.path.join(HERE, "Saurabh_Agrawal_DevOps_AI.pdf")
 
 WINDOW = 7                      # days a cohort waits before it is followed up
 STALE_AFTER = 21                # extra days before an un-sent cohort is abandoned
