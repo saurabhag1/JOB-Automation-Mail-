@@ -166,8 +166,8 @@
   "0ffc756ee416ba6995fc8573f07320ee3ad1d2384ddda9e068d19b9dae230666": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-17"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "105e2e57eb0b155a00a994816d19eae1c1c86e2d6320345aabb37579a2dff9b8": {
    "cohort": "2026-12-21",
@@ -208,8 +208,8 @@
   "138efaf2bf6b10afbd347e7917f7a732c4f6e50bb6c146c052157198d8e093fb": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "13991cdcc06cbe5338e36f3cdd6eb5b618744d4c44d0da81dac9d89a98c3a6e1": {
    "cohort": "2026-12-21",
@@ -238,8 +238,8 @@
   "15c9f1d3f05a9974597aa0196a34620da203a471c3d83b6419c500bd0e2ec5de": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "1624fd0569633e531fef0de3310baa5354734ebc5409bcb44e942775f39838b5": {
    "cohort": "2026-12-16",
@@ -250,8 +250,8 @@
   "169935ca5b69ac72ef8787324388cf8a589d0f848f9b2f891756a6264d530d61": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-17"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "16f18405804be3d8ca1cdf3698c81765b37cf3f0e103bcb77a5652677d9749ce": {
    "cohort": "2026-12-03",
@@ -346,8 +346,8 @@
   "1e4617c8871930b2cce05226b737369f5a3a7c8500eef157abcf6634e443b98f": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "1e95be0dd31d391dd7ef948a72e408604471f9cc28d7bfafd3cd296e4d1ace8a": {
    "cohort": "2026-11-13",
@@ -400,8 +400,8 @@
   "224766ed4366b5585e53d87c3886e53e8452b72a84c764c0067fce8f124b8885": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-16"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "237de1397e4a397f71dfe1e192b57948f8089b8786b8908cdfa0ff2bb4172ec8": {
    "cohort": "2026-11-30",
@@ -466,8 +466,8 @@
   "282568b7980acc174381a7ccb57c47493f93c3941fe824224e5cc335a369c318": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "287e2f08ab610f01159e5b73d0e8f891c576ad0f10f63b0752820010bd24a7b2": {
    "cohort": "2026-12-02",
@@ -496,8 +496,8 @@
   "2a42cb953eba8e1bee8b85410dc646c297e7c415dac42486a723754a1ce78438": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "2a88e26a1565bab3d4b70734945e096621ec430835af225e574dc297836e0f56": {
    "cohort": "2026-12-02",
@@ -1084,8 +1084,8 @@
   "599aefa46db1bf1d957a632514959581bc6a1948e81d0b99ebf808074cc8c898": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "5d0fe037f06b5a713b91403aa42000c4a0130e578bb0b9bb91b614cf8fcf5829": {
    "cohort": "2026-11-18",
@@ -1354,8 +1354,8 @@
   "6c3060429783681bc84e3f1672572a78e6b9a069d1aeafd55acf1c9211ee33fb": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-16"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "6c651b256c9b9772f46068344fd822dfba23dc6c56dc29c0cdac99353598d735": {
    "cohort": "2026-12-18",
@@ -1396,14 +1396,14 @@
   "7022f66659ce342396c467bc3bc5b41f286f9c083e90441ccd817f2596436b07": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "70636aaa36aba809312a60fcca90796c83a67fbefc882d06b5f378f5d3b635b8": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "70c64101d34a546cb5dbbe7ec18fbf81db225d56a74893cb3d1262c247aebe9a": {
    "cohort": "2026-12-02",
@@ -1438,8 +1438,8 @@
   "71aca4bd98df48605ea3a7ec9c194637863edebdf99b01931f823905e62526c1": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-16"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "71ea101317d74fe51ee2867296ab648c910f9a435f0d1aff90fb5105ab76dec0": {
    "cohort": "2026-12-16",
@@ -1456,8 +1456,8 @@
   "72f7cfba66bdccc707c6ccd91ddf0b01e869389803240c32311c81b74d81cc07": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "74470aa1f7f2783df7b5f9b6c8154ceaf9d80f7631d8421ddaccce84b72fc945": {
    "cohort": "2026-12-17",
@@ -1480,8 +1480,8 @@
   "755c73adcd4a0aeefdb10fcaaebab00d245c45a56ab9ea2c1c361d049da11ab2": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "756a86c3dcb31375ecabb03adda589b78193e58480e934b84b1979d9fc69fc82": {
    "cohort": "2026-12-16",
@@ -1516,8 +1516,8 @@
   "779c45dc2d62927fbe3eec2c4b7508ae21d2da81bea71e84cdb9286aef52c7ee": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "77ba0114404db1c635bd0ef5060d633c4d40532b6e2b4233c43ff9c1a69069ed": {
    "cohort": "2026-11-13",
@@ -1558,8 +1558,8 @@
   "79b2624e3789073bb09e18540c37f8be50f703f4f9ef8945ad29b3a23b9b2db0": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "7a48f585b0ea69008068d1d6b98e04844d679c2fe44f513c44753ee97a2c2f19": {
    "cohort": "2026-12-17",
@@ -1798,8 +1798,8 @@
   "8dbcf91f89569c0b4df210ab70631e6dfa9946ec1878562657b1070f7630676d": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "8dc15164571d7abbe9302801103717dfe4af73fa843ef089efef91c5b1bbf09b": {
    "cohort": "2026-12-11",
@@ -1840,8 +1840,8 @@
   "91ad99e86b5a3e5e149dcc56e33d0c26250832faa4ee663b7a654d4117321d1d": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "9221e2a8f9265025e64c8c3e88b639fa6148ab0417a770d8ce31e6d68fca0293": {
    "cohort": "2026-12-14",
@@ -2194,8 +2194,8 @@
   "b2e9d167f58176805463d1ec9ae2e3dda02054e07895cb99e4bb3226c5f623a0": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "b333ee5839ce356abbefcc071f095550cf6902e441db5bcc2b5d1ad145c3d511": {
    "cohort": "2026-12-11",
@@ -2284,8 +2284,8 @@
   "b939bf516e8708242d5a119d48b1787e5cfd4a1ebbc7050ee916c4350e82cfb5": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "b9f85bab6054d0a16647fc75142c6c0b9d3cd00e4f23a1df6a378a3a9330ceb5": {
    "cohort": "2026-12-21",
@@ -2338,8 +2338,8 @@
   "bce95c4cfe3ff85328d1f80fdabdb8f09ce15e7950735f123e134d41c6cffb2f": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-16"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "be309f428cb69d744a3c56c4e229a085b052e7814b593ef0cdb4b20f511bae84": {
    "cohort": "2026-12-21",
@@ -2398,8 +2398,8 @@
   "c15bb97b974023fe40abef4e792a36ea80b1d6f4933b6c3a488aeef53f7689e4": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "c17c1d26a24db2cdd2a815ac626d847b2fa215f5c1915f1e3ca2a7f7d702c3d3": {
    "cohort": "2026-11-30",
@@ -2524,8 +2524,8 @@
   "cd47a5f4a0394685d08c2a8bf3ac6397d660794559492335b016af5cf8cf0795": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "cd483861cc1932ac0b11e817c55919e449ae6445a61098951472595bfd263165": {
    "cohort": "2026-12-17",
@@ -2542,8 +2542,8 @@
   "ce6091af110e177633eb898e4f690108207b526dbe96fceceef3bb1adc11c37a": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "ce963ecb3c7fcff57af107e9c5e8dbb971753a87e95737dd8edd112e5828dbb7": {
    "cohort": "2026-12-02",
@@ -2662,8 +2662,8 @@
   "d6d7957c72dfaab8e105ffd87cd1591c7c1ef191c7ea1fb1572b6a4608f3d5ed": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-16"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "d7d7fd1c2ada37ac710f0715f220d35b4e57767a7917dd4ccc25e3721dfd032a": {
    "cohort": "2026-12-16",
@@ -2710,8 +2710,8 @@
   "ddb1f28d1b61694749bc1eefb716a89bcebe0bb1162b9fb027e29d0f5e4759d9": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "de9cd1e9c2b13fa9e806dc69e4fa83f8926a7e49ea260c3faa2f013db1875016": {
    "cohort": "2026-11-13",
@@ -2872,8 +2872,8 @@
   "e9ac31544fa5a467eb897d8d175fcd7e74b978e2caac08ca358ab7bed2476840": {
    "cohort": "2026-12-15",
    "original": "2026-12-15",
-   "followup": null,
-   "last": "2026-12-15"
+   "followup": "2026-12-22",
+   "last": "2026-12-22"
   },
   "ea5282c38cd461cbc82435604d07019f35d5724f6e8f7b9215e3e1f064bd8e3c": {
    "cohort": "2026-12-14",
