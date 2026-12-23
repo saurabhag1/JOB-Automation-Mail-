@@ -386,10 +386,10 @@
    "last": "2026-12-16"
   },
   "2111d399dc49de82c42fcdb96c2cf914109f35b0362a5efed372ffd920d3f3f6": {
-   "cohort": "2026-12-01",
-   "original": "2026-12-01",
-   "followup": "2026-12-09",
-   "last": "2026-12-09"
+   "cohort": "2026-12-21",
+   "original": "2026-12-23",
+   "followup": null,
+   "last": "2026-12-23"
   },
   "21b5e7f9cd23418974a9e4d06fa48e39c74cd21dc3494a4c77f53f62863c08a6": {
    "cohort": "2026-12-02",
@@ -2618,10 +2618,10 @@
    "last": "2026-12-17"
   },
   "d27ba29915d4fac147e622b604cf9dee4a23ef9711e15ce6702b97dd164009c8": {
-   "cohort": "2026-12-01",
-   "original": "2026-12-01",
-   "followup": "2026-12-09",
-   "last": "2026-12-09"
+   "cohort": "2026-12-21",
+   "original": "2026-12-23",
+   "followup": null,
+   "last": "2026-12-23"
   },
   "d38b6ea10ce929c5df250d808b3935fda39ed264feb2d3a7c1b96b7f15becaa2": {
    "cohort": "2026-12-21",
